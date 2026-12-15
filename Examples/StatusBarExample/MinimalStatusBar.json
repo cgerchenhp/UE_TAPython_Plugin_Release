@@ -1,0 +1,31 @@
+{
+    "Aliases": {
+        "$this_service": "StatusBarExample.get_service()"
+    },
+    "StatusBar": {
+        "Aka": "MinimalStatusBar",
+        "Name": "Minimal Status Bar",
+        "Enabled": true,
+        "Label": "Minimal Service",
+        "Icon": {
+            "style": "ChameleonStyle",
+            "name": "Flash"
+        },
+        "InitPyCmd": "import importlib, StatusBarExample; importlib.reload(StatusBarExample.MinimalStatusBar); $this_service.start()",
+        "TickPyCmd": {
+            "Command": "$this_service.tick()",
+            "Interval": 1.0
+        },
+        "ShutdownPyCmd": "$this_service.stop()",
+        "items": [
+            {
+                "name": "Show Service Info",
+                "command": "import StatusBarExample; $this_service.show_info()"
+            },
+            {
+                "name": "Toggle Service",
+                "command": "import StatusBarExample; $this_service.toggle()"
+            }
+        ]
+    }
+}
